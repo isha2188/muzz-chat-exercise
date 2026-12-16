@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">MuzzChat</string>
+    <string name="type_a_message">Type a message</string>
+    <string name="send">Send</string>
 </resources>
