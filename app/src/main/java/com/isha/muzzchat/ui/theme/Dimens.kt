@@ -17,6 +17,8 @@ object Dimens {
     val tickIconSize = 14.dp
     val bubbleMaxWidthFraction = 0.75f
     val bubblePadding = 16.dp
+    val spacingNormal = 10.dp
+    val spacingTight = 4.dp
     val inputCorner = 24.dp
     val barShadowHeight = 10.dp
     val barShadowAlpha = 0.06f
