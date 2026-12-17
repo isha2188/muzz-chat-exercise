@@ -51,7 +51,7 @@ fun MessageBubble(message: Message, modifier: Modifier = Modifier) {
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = Dimens.spacingL, vertical = Dimens.spacingXs),
+            .padding(horizontal = Dimens.spacingL),
         contentAlignment = if (message.isFromMe) Alignment.CenterEnd else Alignment.CenterStart
     ) {
         Row(
