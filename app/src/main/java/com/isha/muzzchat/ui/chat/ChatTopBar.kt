@@ -1,4 +1,4 @@
-package com.isha.muzzchat.ui
+package com.isha.muzzchat.ui.chat
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -19,11 +19,14 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
+import com.isha.muzzchat.R
 import com.isha.muzzchat.ui.theme.Dimens
+import com.isha.muzzchat.ui.theme.MuzzChatTheme
 import com.isha.muzzchat.ui.theme.NameSlateNavy
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -61,7 +64,7 @@ fun ChatTopBar(contactName: String, modifier: Modifier = Modifier) {
         ) {
             Icon(
                 imageVector = Icons.AutoMirrored.Filled.KeyboardArrowLeft,
-                contentDescription = "Back",
+                contentDescription = stringResource(R.string.back),
                 tint = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.size(Dimens.iconSizeXLarge)
             )
@@ -73,8 +76,8 @@ fun ChatTopBar(contactName: String, modifier: Modifier = Modifier) {
         ) {
             Icon(
                 imageVector = Icons.Filled.MoreHoriz,
-                contentDescription = "More options",
-                tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f),
+                contentDescription = stringResource(R.string.more_options),
+                tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = Dimens.alphaSubtleIcon),
                 modifier = Modifier.size(Dimens.iconSizeLarge)
             )
         }
@@ -84,5 +87,5 @@ fun ChatTopBar(contactName: String, modifier: Modifier = Modifier) {
 @Preview(showBackground = true)
 @Composable
 private fun ChatTopBarPreview() {
-    ChatTopBar(contactName = "Sarah")
+    MuzzChatTheme { ChatTopBar(contactName = "Sarah") }
 }

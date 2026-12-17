@@ -1,8 +1,5 @@
-package com.isha.muzzchat.domain
+package com.isha.muzzchat.domain.model
 
-/**
-One row of the chat timeline as the UI should render it.
- */
 sealed interface ChatDisplayItem {
 
     data class SectionHeader(

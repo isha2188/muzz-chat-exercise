@@ -1,19 +1,22 @@
-package com.isha.muzzchat.domain
+package com.isha.muzzchat.domain.mapper
 
+import com.isha.muzzchat.domain.model.ChatDisplayItem
+import com.isha.muzzchat.domain.model.Message
+import com.isha.muzzchat.domain.model.MessageSpacing
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.ZoneId
 
 /**
- * Boundary tests for the two brief rules in [ChatTimelineMapper]:
+ * Boundary tests for the two rules in [ChatTimelineMapper]:
  * small spacing (same user, < 20 seconds) and sectioning (> 1 hour).
  */
 class ChatTimelineMapperTest {
 
     private val zone: ZoneId = ZoneId.of("Europe/London")
 
-    // Thursday 17 Dec 2026, 11:59 in London, matching the brief's screenshot.
+    // Thursday 17 Dec 2026, 11:59 in London.
     private val thursday1159 = 1_797_508_740_000L
 
     private fun message(

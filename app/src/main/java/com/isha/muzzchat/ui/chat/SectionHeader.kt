@@ -1,4 +1,4 @@
-package com.isha.muzzchat.ui
+package com.isha.muzzchat.ui.chat
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -18,17 +18,14 @@ import com.isha.muzzchat.ui.theme.MuzzChatTheme
 
 @Composable
 fun SectionHeader(label: String, modifier: Modifier = Modifier) {
-    val day = label.substringBefore(' ', "")
+    val day = label.substringBefore(' ')
     val time = label.substringAfter(' ', missingDelimiterValue = "")
-    val muted = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
+    val muted = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = Dimens.alphaMuted)
 
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .padding(
-                top = Dimens.spacingM,
-                bottom = Dimens.spacingM
-            ),
+            .padding(vertical = Dimens.spacingM),
         contentAlignment = Alignment.Center
     ) {
         Text(
@@ -40,7 +37,7 @@ fun SectionHeader(label: String, modifier: Modifier = Modifier) {
                 }
             },
             style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(0.6f)
+            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = Dimens.alphaTick)
         )
     }
 }
