@@ -1,9 +1,12 @@
 package com.isha.muzzchat.ui.chat
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -13,6 +16,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.tooling.preview.Preview
 import com.isha.muzzchat.domain.model.ChatDisplayItem
 import com.isha.muzzchat.domain.model.MessageSpacing
@@ -37,6 +41,16 @@ fun ChatScreen(
         }
     }
 
+    val keyboardOpen = WindowInsets.ime.getBottom(LocalDensity.current) > 0
+    LaunchedEffect(keyboardOpen) {
+        if (keyboardOpen && reversedItems.isNotEmpty() &&
+            listState.firstVisibleItemIndex == 0 &&
+            listState.firstVisibleItemScrollOffset == 0
+        ) {
+            listState.scrollToItem(0)
+        }
+    }
+
     Scaffold(
         modifier = modifier,
         topBar = { ChatTopBar(contactName = uiState.contactName) },
@@ -50,12 +64,11 @@ fun ChatScreen(
                 .padding(innerPadding)
                 .fillMaxSize()
         ) {
-            // Bottom-anchored, as in Google's Jetchat sample: keyboard resizes
-           // shrink the top of the viewport, so the newest message stays pinned
-          // with no scroll code, and reading position is preserved.
+            // Bottom-anchored, as in Google's Jetchat sample.
             LazyColumn(
                 state = listState,
                 reverseLayout = true,
+                verticalArrangement = Arrangement.Top,
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(vertical = Dimens.spacingL)
@@ -70,8 +83,6 @@ fun ChatScreen(
                     when (item) {
                         is ChatDisplayItem.SectionHeader -> SectionHeader(label = item.label)
                         is ChatDisplayItem.MessageItem -> {
-                            MessageBubble(message = item.message)
-                            // In the reversed list the next newer message is at index - 1.
                             val nextIsMessage =
                                 reversedItems.getOrNull(index - 1) is ChatDisplayItem.MessageItem
                             if (nextIsMessage) {
@@ -84,6 +95,7 @@ fun ChatScreen(
                                     )
                                 )
                             }
+                            MessageBubble(message = item.message)
                         }
                     }
                 }
