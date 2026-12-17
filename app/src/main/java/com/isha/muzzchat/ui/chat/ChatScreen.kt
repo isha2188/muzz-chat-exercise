@@ -2,10 +2,8 @@ package com.isha.muzzchat.ui.chat
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -15,7 +13,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.tooling.preview.Preview
 import com.isha.muzzchat.domain.model.ChatDisplayItem
 import com.isha.muzzchat.domain.model.MessageSpacing
@@ -30,18 +27,13 @@ fun ChatScreen(
     modifier: Modifier = Modifier
 ) {
     val displayItems = uiState.displayItems
+    val reversedItems = displayItems.asReversed()
     val listState = rememberLazyListState()
 
-    val keyboardVisible = WindowInsets.ime.getBottom(LocalDensity.current) > 0
-    LaunchedEffect(keyboardVisible) {
-        if (keyboardVisible && displayItems.isNotEmpty()) {
-            listState.animateScrollToItem(displayItems.lastIndex, Int.MAX_VALUE)
-        }
-    }
-
+    // Newest message is index 0 in the reversed list; animate to it on arrival.
     LaunchedEffect(displayItems.size) {
         if (displayItems.isNotEmpty()) {
-            listState.animateScrollToItem(displayItems.lastIndex)
+            listState.animateScrollToItem(0)
         }
     }
 
@@ -58,14 +50,18 @@ fun ChatScreen(
                 .padding(innerPadding)
                 .fillMaxSize()
         ) {
+            // Bottom-anchored, as in Google's Jetchat sample: keyboard resizes
+           // shrink the top of the viewport, so the newest message stays pinned
+          // with no scroll code, and reading position is preserved.
             LazyColumn(
                 state = listState,
+                reverseLayout = true,
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(vertical = Dimens.spacingL)
             ) {
                 itemsIndexed(
-                    items = displayItems, key = { _, item ->
+                    items = reversedItems, key = { _, item ->
                         when (item) {
                             is ChatDisplayItem.SectionHeader -> "header-${item.timestamp}"
                             is ChatDisplayItem.MessageItem -> "message-${item.message.id}"
@@ -75,8 +71,9 @@ fun ChatScreen(
                         is ChatDisplayItem.SectionHeader -> SectionHeader(label = item.label)
                         is ChatDisplayItem.MessageItem -> {
                             MessageBubble(message = item.message)
+                            // In the reversed list the next newer message is at index - 1.
                             val nextIsMessage =
-                                displayItems.getOrNull(index + 1) is ChatDisplayItem.MessageItem
+                                reversedItems.getOrNull(index - 1) is ChatDisplayItem.MessageItem
                             if (nextIsMessage) {
                                 Spacer(
                                     Modifier.height(
