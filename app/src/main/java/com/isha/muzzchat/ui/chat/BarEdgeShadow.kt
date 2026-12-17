@@ -1,4 +1,4 @@
-package com.isha.muzzchat.ui
+package com.isha.muzzchat.ui.chat
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box

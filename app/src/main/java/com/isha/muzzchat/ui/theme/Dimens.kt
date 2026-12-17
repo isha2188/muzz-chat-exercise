@@ -4,7 +4,6 @@ import androidx.compose.ui.unit.dp
 
 object Dimens {
     val spacingXs = 4.dp
-    val spacingS = 8.dp
     val spacingM = 12.dp
     val spacingL = 16.dp
     val avatarSize = 36.dp
@@ -22,4 +21,8 @@ object Dimens {
     val inputCorner = 24.dp
     val barShadowHeight = 10.dp
     val barShadowAlpha = 0.06f
+    val alphaMuted = 0.6f
+    val alphaDisabled = 0.35f
+    val alphaTick = 0.8f
+    val alphaSubtleIcon = 0.4f
 }

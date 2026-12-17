@@ -1,4 +1,4 @@
-package com.isha.muzzchat.ui
+package com.isha.muzzchat.ui.chat
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Row
@@ -27,6 +27,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import com.isha.muzzchat.R
 import com.isha.muzzchat.ui.theme.Dimens
+import com.isha.muzzchat.ui.theme.MuzzChatTheme
 
 @Composable
 fun MessageInputBar(
@@ -60,7 +61,7 @@ fun MessageInputBar(
                 .clip(CircleShape)
                 .background(
                     if (text.isNotBlank()) MaterialTheme.colorScheme.primary
-                    else MaterialTheme.colorScheme.primary.copy(alpha = 0.35f)
+                    else MaterialTheme.colorScheme.primary.copy(alpha = Dimens.alphaDisabled)
                 )
         ) {
             Icon(
@@ -76,5 +77,5 @@ fun MessageInputBar(
 @Preview(showBackground = true)
 @Composable
 private fun MessageInputBarPreview() {
-    MessageInputBar(text = "Hello", onTextChange = {}, onSend = {})
+    MuzzChatTheme { MessageInputBar(text = "Hello", onTextChange = {}, onSend = {}) }
 }

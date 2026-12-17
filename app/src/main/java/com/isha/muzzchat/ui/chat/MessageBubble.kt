@@ -1,4 +1,4 @@
-package com.isha.muzzchat.ui
+package com.isha.muzzchat.ui.chat
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -18,12 +18,15 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.tooling.preview.Preview
-import com.isha.muzzchat.domain.Message
+import com.isha.muzzchat.domain.model.Message
+import com.isha.muzzchat.R
 import com.isha.muzzchat.ui.theme.Dimens
+import com.isha.muzzchat.ui.theme.MuzzChatTheme
 
 @Composable
 fun MessageBubble(message: Message, modifier: Modifier = Modifier) {
@@ -76,8 +79,8 @@ fun MessageBubble(message: Message, modifier: Modifier = Modifier) {
                 Spacer(Modifier.width(Dimens.spacingXs))
                 Icon(
                     imageVector = Icons.Filled.DoneAll,
-                    contentDescription = "Message Delivered Icon",
-                    tint = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.8f),
+                    contentDescription = stringResource(R.string.message_delivered),
+                    tint = MaterialTheme.colorScheme.onPrimary.copy(alpha = Dimens.alphaTick),
                     modifier = Modifier.size(Dimens.tickIconSize)
                 )
             }
@@ -88,5 +91,5 @@ fun MessageBubble(message: Message, modifier: Modifier = Modifier) {
 @Preview(showBackground = true)
 @Composable
 private fun MessageBubblePreview() {
-    MessageBubble(message = Message(1, "Does 7pm work for you?", 0L, true))
+    MuzzChatTheme { MessageBubble(message = Message(1, "Does 7pm work for you?", 0L, true)) }
 }
